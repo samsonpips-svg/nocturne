@@ -79,8 +79,8 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 <div class="say">
 <h1>A Roblox development lab on your own PC</h1>
 <p>NOCTURNE builds prototypes in Roblox Studio, tests and records them, follows the public charts, and remembers what it learns. It asks you before it changes your game. New to all this? Everything is explained below.</p>
-<a class="get" href="NOCTURNE-2.2.0.zip" download>Download for Windows</a>
-<small>Version 2.2.0, 10.7 MB, free. Works with free AI models.</small>
+<a class="get" href="NOCTURNE-2.3.0.zip" download>Download for Windows</a>
+<small>Version 2.3.0, 10.7 MB, free. Works with free AI models.</small>
 </div>
 <img class="shot" src="experiment.jpg" width="1585" height="1000" alt="NOCTURNE showing a dash ability prototype: a recording of the play test in Roblox Studio, 8 of 8 checks passed, and buttons to approve, improve or reject it.">
 </div>
@@ -136,9 +136,9 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 <h2>Install it, step by step</h2>
 <p style="margin-top:14px;color:var(--soft);max-width:62ch">You need a Windows PC and an internet connection. To build things you also need Roblox Studio, which is free from <a href="https://create.roblox.com">create.roblox.com</a>.</p>
 <ol class="how">
-<li><h3>Download NOCTURNE</h3><p>Use the <a href="NOCTURNE-2.2.0.zip" download>download link</a>. The file usually lands in your <b>Downloads</b> folder. It is a .zip, which is many files packed into one.</p></li>
+<li><h3>Download NOCTURNE</h3><p>Use the <a href="NOCTURNE-2.3.0.zip" download>download link</a>. The file usually lands in your <b>Downloads</b> folder. It is a .zip, which is many files packed into one.</p></li>
 <li><h3>Unpack it</h3><p>Right-click the file, choose <b>Extract All</b>, then <b>Extract</b>. A normal folder opens. Don't skip this, because the app can't start from inside the .zip.</p></li>
-<li><h3>Start it</h3><p>In the new folder, open the folder called <b>NOCTURNE-2.2.0</b> and double-click <b>start-nocturne</b> (the one of type Windows Command Script). Windows may warn that the publisher is unknown, because the file isn't signed. Continue only if you downloaded it from this page and trust it.</p><p>If it says Node.js is missing, press <b>Y</b>. Node.js is the free program that NOCTURNE runs on.</p></li>
+<li><h3>Start it</h3><p>In the new folder, open the folder called <b>NOCTURNE-2.3.0</b> and double-click <b>start-nocturne</b> (the one of type Windows Command Script). Windows may warn that the publisher is unknown, because the file isn't signed. Continue only if you downloaded it from this page and trust it.</p><p>If it says Node.js is missing, press <b>Y</b>. Node.js is the free program that NOCTURNE runs on.</p></li>
 <li><h3>Leave the black window open</h3><p>A window with text appears. That is the app running, and nothing is wrong. Closing it stops NOCTURNE.</p></li>
 <li><h3>Create your account</h3><p>Your browser opens by itself. Choose a name and a new password with at least 10 characters. Don't reuse your Roblox password. The account exists only on your PC, so nobody can reset the password for you.</p></li>
 <li><h3>Connect Roblox Studio</h3><p>In NOCTURNE, open <b>Roblox Studio</b>, then <b>Connection</b>, and choose <b>Install the plugin</b>. Restart Studio, open a place, and click <b>NOCTURNE</b> in the Plugins tab. Allow the two things Studio asks for. Back in NOCTURNE, choose <b>Create pairing code</b> and type that code into the plugin.</p></li>
@@ -179,6 +179,7 @@ ollama pull embeddinggemma-2:270m</pre><p>The first is a 6.6 GB download, so it 
 <details><summary>The browser didn’t open</summary><p>Open your browser yourself and type 127.0.0.1:4317 in the address bar. The black window must still be open.</p></details>
 <details><summary>Why does the address look so strange?</summary><p>127.0.0.1 means “this PC”. The app looks like a website but runs only on your computer, so the address won’t work on your phone or for friends.</p></details>
 <details><summary>How do I start it again tomorrow?</summary><p>Double-click start-nocturne in the same folder. Your work is still there.</p></details>
+<details><summary>Do I have to download new versions?</summary><p>No. From version 2.3.0 on, NOCTURNE updates itself. It downloads new versions in the background, checks that they are genuine and uses them the next time it starts. Your work stays. If you have an older version, download it here one last time. You can turn this off in Settings, Data.</p></details>
 <details><summary>It is very slow</summary><p>The AI uses your graphics card, and so do games. Close Roblox Player, then try again. Without a strong graphics card, it stays slow.</p></details>
 <details><summary>It says a model is missing</summary><p>Make sure Ollama is running, then check that a model is chosen in Settings, AI.</p></details>
 <details><summary>The result is bad. Did I do something wrong?</summary><p>Probably not. Free models make mistakes. Choose Request improvements and say exactly what is wrong, or ask for something smaller.</p></details>
@@ -193,9 +194,9 @@ ollama pull embeddinggemma-2:270m</pre><p>The first is a 6.6 GB download, so it 
 <dt>Free models</dt><dd>They are good at chat and planning. Longer scripts and custom 3D models often come out rough and need several rounds.</dd>
 <dt>Speed</dt><dd>The models slow down a lot while a game is running. Close Roblox Player for longer jobs.</dd>
 <dt>Your place</dt><dd>The plugin has only been tested on a very small place, so try it on a copy of yours first.</dd>
-<dt>Check the file</dt><dd>Optional, for people who want to verify the download. SHA-256 of the .zip: <code class="sum">d62d427b079c90367e27d322d63b4c514dbe2117e9623a209eeaf6d3973ef09c</code></dd>
+<dt>Check the file</dt><dd>Optional, for people who want to verify the download. SHA-256 of the .zip: <code class="sum">ea160459c707ae022c981862e19951ceacb3273c74f3aed99a3c56d822b4d482</code></dd>
 </dl>
-<a class="get" style="margin-top:36px" href="NOCTURNE-2.2.0.zip" download>Download NOCTURNE 2.2.0</a>
+<a class="get" style="margin-top:36px" href="NOCTURNE-2.3.0.zip" download>Download NOCTURNE 2.3.0</a>
 </div></section>
 </main>
 <footer><div class="in">NOCTURNE is an independent project. It is not made or endorsed by Roblox, Blender, Anthropic or Ollama.</div></footer>
