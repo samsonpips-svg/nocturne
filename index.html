@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NOCTURNE for Roblox</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Roblox development lab that runs on your own PC. It tests prototypes in Roblox Studio, tracks the charts and asks before it changes anything.">
+<meta name="theme-color" content="#0a0d1f">
+<link rel="icon" href="mark.svg">
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--night:#0a0d1f;--deep:#07080d;--dusk:#1a2148;--ink:#eceefa;--soft:#b6bcd8;--moon:#aaa5fa;--line:#2b3360}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--moon)}a:focus-visible,summary:focus-visible{outline:3px solid #9dbcff;outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:650;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:620;text-wrap:balance}
+h3{font-size:19px;line-height:1.35;font-weight:600}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1200px;margin:auto}
+nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;padding-bottom:clamp(40px,6vw,76px)}
+nav b{display:flex;align-items:center;gap:10px;margin-right:auto;letter-spacing:.05em}
+nav a{color:var(--soft);text-decoration:none;padding:9px 0}nav a:hover{color:var(--ink)}
+.top{position:relative;background:linear-gradient(#0a0d1f,#1a2148 78%,#2a3268);padding-top:20px;padding-bottom:0;overflow:hidden}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;top:84px;right:max(6vw,calc(50vw - 590px));width:clamp(190px,30vw,370px)}
+.top .in{position:relative}
+.say{max-width:min(620px,60%);display:grid;gap:20px;padding-bottom:clamp(40px,5vw,64px)}
+.say p{color:#cdd2ea;max-width:56ch}
+.get{display:inline-flex;align-items:center;min-height:54px;padding:12px 26px;border-radius:12px;background:#f2f1ff;color:#12152b;font-weight:650;text-decoration:none;justify-self:start}
+.get:hover{background:#fff}
+.say small,.note{font-size:15px;color:var(--soft)}
+.shot{border-radius:14px;border:1px solid #3a4380;width:100%}
+.top .shot{border-radius:14px 14px 0 0;border-bottom:0}
+.cap{background:var(--deep);padding-block:18px 0;font-size:15px;color:var(--soft)}
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 44px;margin-top:40px}
+.do p,.two p{color:var(--soft);margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.blue{background:var(--dusk)}.blue p,.blue dd{color:#cdd2ea}
+.ask{background:#aaa5fa;color:#12122b}
+.ask ul{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.ask li{padding:18px 0;border-top:1px solid #12122b55}
+code,pre{font:14.5px/1.7 ui-monospace,Consolas,monospace}
+pre{background:#05060b;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;overflow-x:auto}
+.sum{overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-top:32px}
+dt,dd{padding:16px 0;border-top:1px solid var(--line)}dt{font-weight:600}dd{color:var(--soft)}
+.end{background:var(--night)}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);font-size:15px;color:var(--soft)}
+@media(max-width:860px){.do{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.moon{display:none}.say{max-width:none}}
+@media(max-width:560px){nav a.x{display:none}.do,.ask ul,dl{grid-template-columns:minmax(0,1fr)}dd{border:0;padding-top:0}dt{padding-bottom:2px}nav a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:40px}
+.menu dl,.words dl{margin:0;display:block}.menu dt,.words dt{border:0;padding:14px 0 0}.menu dd,.words dd{border:0;padding:2px 0 0}
+.menu h3{padding-bottom:10px;border-bottom:1px solid #4a5496}.words{columns:2;column-gap:56px;margin-top:32px}.words dl>div{break-inside:avoid;padding-bottom:8px}
+.try{display:block;margin-top:8px;color:var(--moon)}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:32px}.need p{color:var(--soft)}
+.how{padding:0;margin:40px 0 0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 20px;padding:22px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);grid-row:1/9;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f2f1ff;color:#12152b;font-weight:650}
+.how p{color:var(--soft);margin-top:6px;max-width:75ch}.how b{color:var(--ink);font-weight:600}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font-weight:600;font-size:18px}details p{color:var(--soft);padding-bottom:20px;max-width:75ch}
+@media(max-width:1000px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.menu,.need{grid-template-columns:minmax(0,1fr)}.words{columns:1}}
+</style>
+</head>
+<body>
+<header class="band top">
+<svg class="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+<g fill="#cfdcff"><circle cx="90" cy="120" r="1.6"/><circle cx="250" cy="60" r="1.2"/><circle cx="420" cy="150" r="1.4"/><circle cx="610" cy="70" r="1.8"/><circle cx="700" cy="250" r="1.2"/><circle cx="770" cy="130" r="1.5"/><circle cx="1150" cy="90" r="1.7"/><circle cx="1110" cy="330" r="1.3"/><circle cx="820" cy="350" r="1.6"/><circle cx="560" cy="330" r="1.1"/><circle cx="1170" cy="230" r="1.2"/></g>
+</svg>
+<svg class="moon" viewBox="3 7 21 21" aria-hidden="true"><path fill="#aaa5fa" d="M21.6 19.9A8.6 8.6 0 0 1 12.1 8.4a8.6 8.6 0 1 0 9.5 11.5Z"/><circle cx="21.4" cy="10.6" r="1.1" fill="#d5e3ff"/></svg>
+<div class="in">
+<nav aria-label="Page"><b><img src="mark.svg" width="30" height="30" alt="">NOCTURNE</b><a href="#new">New here?</a><a href="#install">Install</a><a class="x" href="#words">Words explained</a><a class="x" href="#help">Help</a></nav>
+<div class="say">
+<h1>A Roblox development lab on your own PC</h1>
+<p>NOCTURNE builds prototypes in Roblox Studio, tests and records them, follows the public charts, and remembers what it learns. It asks you before it changes your game. New to all this? Everything is explained below.</p>
+<a class="get" href="NOCTURNE-2.2.0.zip" download>Download for Windows</a>
+<small>Version 2.2.0, 10.7 MB, free. Works with free AI models.</small>
+</div>
+<img class="shot" src="experiment.jpg" width="1585" height="1000" alt="NOCTURNE showing a dash ability prototype: a recording of the play test in Roblox Studio, 8 of 8 checks passed, and buttons to approve, improve or reject it.">
+</div>
+</header>
+<div class="band cap" style="padding-bottom:0"><div class="in">A dash ability from NOCTURNE's built-in prototypes, tested and recorded in Roblox Studio.</div></div>
+
+<main>
+<section class="band" id="new" style="padding-bottom:0"><div class="in">
+<h2>New here? Start with this</h2>
+<div class="need">
+<div><h3>What is it?</h3><p>A program for people who make Roblox games, or want to start. You type what you want in normal words, and AI helpers do parts of the work: building a test version, finding bugs, or looking up what is popular.</p></div>
+<div><h3>Do I need to know how to code?</h3><p>Not to try it. You can ask questions, look at trends and test ideas without writing code. To finish a real game, it helps to learn the basics, and you can ask it to explain any script.</p></div>
+<div><h3>Does it cost anything?</h3><p>No. NOCTURNE is free, and so are the AI models described on this page. Paid AI is optional.</p></div>
+<div><h3>Can it break my game?</h3><p>It asks before every change to your game and can undo the changes it made. Keep a copy of your game anyway, as you should with any tool.</p></div>
+</div></div></section>
+
+<section class="band" id="does"><div class="in">
+<h2>One place for the work around your game</h2>
+<div class="do">
+<div><h3>Prototypes</h3><p>A prototype is a small, quick version of an idea. NOCTURNE builds it in a separate test place, plays it and records a video for you.</p><span class="try">Try: “a pressure plate that opens a door, prototype”</span></div>
+<div><h3>Studio changes</h3><p>An AI helper reads your game and suggests edits. You see exactly what would change, then approve or reject it.</p><span class="try">Try: “add a script that shows seconds as minutes and seconds”</span></div>
+<div><h3>3D models</h3><p>Makes objects for your game in Blender, a free 3D program, and saves files that Roblox can import.</p><span class="try">Try: “create a rusted barrel”</span></div>
+<div><h3>Video breakdowns</h3><p>Give it a gameplay video from your PC. It explains the lighting, movement and menus, so you can learn how the look was made.</p></div>
+<div><h3>Memory</h3><p>Remembers your decisions and lessons, so you don't have to explain your project again. It can also import your Claude or ChatGPT chats.</p></div>
+<div><h3>Chat with sources</h3><p>Ask anything about your project or Roblox development. It shows where each answer came from, so you can check it.</p><span class="try">Try: “Which genres have the most players?”</span></div>
+</div></div></section>
+
+<section class="band blue"><div class="in two">
+<div><h2>See what people play right now</h2><p style="margin-top:16px">NOCTURNE reads the public Roblox charts and keeps its own history. It shows which genres are crowded, and where one game holds most of the players. It never promises that a game will succeed.</p></div>
+<img class="shot" src="trends.jpg" width="1585" height="1000" loading="lazy" alt="Trend page listing Roblox genres by players, number of charting games and the share held by the largest game.">
+</div></section>
+
+<section class="band ask"><div class="in">
+<h2>You stay in control</h2>
+<ul>
+<li>Changes to your place wait for your approval.</li>
+<li>It has no command to publish, buy or upload anything.</li>
+<li>It never asks for your Roblox password, cookie or token.</li>
+<li>Your data is stored on your PC, and only your PC can open the app.</li>
+</ul></div></section>
+
+<section class="band blue" id="menu"><div class="in">
+<h2>What each menu item is for</h2>
+<p style="margin-top:14px;max-width:62ch">The menu is on the left side of the app. You don't need all of it. Start with AI chat and Agent center.</p>
+<div class="menu">
+<div><h3>Start</h3><dl><dt>Overview</dt><dd>Your home page, with what is waiting for you.</dd><dt>AI chat</dt><dd>Ask questions and get answers.</dd><dt>Agent center</dt><dd>Give the AI helpers a job and watch their progress.</dd></dl></div>
+<div><h3>Make</h3><dl><dt>Experiment lab</dt><dd>Your prototypes, with videos and test results.</dd><dt>Blender workshop</dt><dd>Your 3D models and materials.</dd><dt>Game lab</dt><dd>Game ideas, written out as a plan.</dd><dt>Roblox Studio</dt><dd>Connects the app to Studio and shows suggested changes.</dd><dt>Codebase</dt><dd>Reads your scripts and points out possible problems.</dd></dl></div>
+<div><h3>Learn</h3><dl><dt>Video intelligence</dt><dd>Explains gameplay videos.</dd><dt>Trend intelligence</dt><dd>Shows what people play on Roblox.</dd><dt>Research</dt><dd>Collects news and posts about Roblox development.</dd><dt>Knowledge vault</dt><dd>Finds free public notes you can learn from.</dd><dt>Memory center</dt><dd>Everything the app remembers. You can edit or delete it.</dd></dl></div>
+<div><h3>Control</h3><dl><dt>Quality control</dt><dd>Reviews of finished work and what to fix.</dd><dt>Activity</dt><dd>What the app has done, and what needs your approval.</dd><dt>Settings</dt><dd>Choose the AI model, and make or download backups.</dd></dl></div>
+</div></div></section>
+
+<section class="band" id="install"><div class="in">
+<h2>Install it, step by step</h2>
+<p style="margin-top:14px;color:var(--soft);max-width:62ch">You need a Windows PC and an internet connection. To build things you also need Roblox Studio, which is free from <a href="https://create.roblox.com">create.roblox.com</a>.</p>
+<ol class="how">
+<li><h3>Download NOCTURNE</h3><p>Use the <a href="NOCTURNE-2.2.0.zip" download>download link</a>. The file usually lands in your <b>Downloads</b> folder. It is a .zip, which is many files packed into one.</p></li>
+<li><h3>Unpack it</h3><p>Right-click the file, choose <b>Extract All</b>, then <b>Extract</b>. A normal folder opens. Don't skip this, because the app can't start from inside the .zip.</p></li>
+<li><h3>Start it</h3><p>In the new folder, open the folder called <b>NOCTURNE-2.2.0</b> and double-click <b>start-nocturne</b> (the one of type Windows Command Script). Windows may warn that the publisher is unknown, because the file isn't signed. Continue only if you downloaded it from this page and trust it.</p><p>If it says Node.js is missing, press <b>Y</b>. Node.js is the free program that NOCTURNE runs on.</p></li>
+<li><h3>Leave the black window open</h3><p>A window with text appears. That is the app running, and nothing is wrong. Closing it stops NOCTURNE.</p></li>
+<li><h3>Create your account</h3><p>Your browser opens by itself. Choose a name and a new password with at least 10 characters. Don't reuse your Roblox password. The account exists only on your PC, so nobody can reset the password for you.</p></li>
+<li><h3>Connect Roblox Studio</h3><p>In NOCTURNE, open <b>Roblox Studio</b>, then <b>Connection</b>, and choose <b>Install the plugin</b>. Restart Studio, open a place, and click <b>NOCTURNE</b> in the Plugins tab. Allow the two things Studio asks for. Back in NOCTURNE, choose <b>Create pairing code</b> and type that code into the plugin.</p></li>
+<li><h3>Give it a first job</h3><p>After you add the AI models below, open <b>Agent center</b> and type something small, such as “a dash ability, prototype”. It can take several minutes. Finished work appears under <b>waiting for you</b>, at the top right.</p></li>
+</ol>
+</div></section>
+
+<section class="band blue"><div class="in two">
+<div><h2>Add the free AI models</h2><p style="margin-top:16px">The AI model is the “brain” that writes and answers. <a href="https://ollama.com">Ollama</a> is a free program that runs it on your PC. Without a model, NOCTURNE can still show trends and search, but it can't chat or write code.</p><p style="margin-top:16px">Claude works too, with your own paid API account.</p></div>
+<div><p>Install Ollama. Then press the Windows key, type <b>PowerShell</b> and press Enter. Paste these lines one at a time, and press Enter after each:</p><pre>ollama pull mimo-v2.6:9b-q4_K_M
+ollama pull embeddinggemma-2:270m</pre><p>The first is a 6.6 GB download, so it takes a while. Then in NOCTURNE, open <b>Settings</b>, <b>AI</b>. Under Use, choose <b>Ollama only</b>. Choose mimo as the Ollama model and embeddinggemma under Search vectors, then save.</p><p class="note" style="margin-top:14px">It runs best on a graphics card with 8 GB of memory. To see yours, open Task Manager, Performance, GPU.</p></div>
+</div></section>
+
+<section class="band" id="words"><div class="in">
+<h2>Words explained</h2>
+<div class="words"><dl>
+<div><dt>Roblox Studio</dt><dd>The free program for making Roblox games.</dd></div>
+<div><dt>Place</dt><dd>One world inside a Roblox game. Studio opens and saves places.</dd></div>
+<div><dt>Plugin</dt><dd>A small add-on for Studio. NOCTURNE uses one to talk to it.</dd></div>
+<div><dt>Script</dt><dd>Text with instructions that make a game do something.</dd></div>
+<div><dt>Luau</dt><dd>The programming language Roblox scripts are written in.</dd></div>
+<div><dt>Prototype</dt><dd>A quick test version of an idea, not a finished game.</dd></div>
+<div><dt>AI model</dt><dd>The program that understands your text and writes answers. It can be wrong.</dd></div>
+<div><dt>Agent</dt><dd>An AI helper with one job, such as building, testing or reviewing.</dd></div>
+<div><dt>Ollama</dt><dd>A free program that runs AI models on your own PC.</dd></div>
+<div><dt>Blender</dt><dd>A free program for making 3D objects. Only needed for 3D models.</dd></div>
+<div><dt>Node.js</dt><dd>A free program that NOCTURNE needs to run. You never have to open it.</dd></div>
+<div><dt>PowerShell</dt><dd>A Windows app where you type commands. You need it once, for the AI models.</dd></div>
+<div><dt>Pairing code</dt><dd>A short code that connects Studio to your copy of NOCTURNE.</dd></div>
+<div><dt>Approve and reject</dt><dd>Your yes or no to finished work or a suggested change.</dd></div>
+<div><dt>Roll back</dt><dd>Undo an approved change and return to how it was.</dd></div>
+<div><dt>Genre</dt><dd>The type of game, such as simulator, obby or RPG.</dd></div>
+</dl></div></div></section>
+
+<section class="band blue" id="help"><div class="in">
+<h2>If something goes wrong</h2>
+<div style="margin-top:28px">
+<details><summary>The browser didn’t open</summary><p>Open your browser yourself and type 127.0.0.1:4317 in the address bar. The black window must still be open.</p></details>
+<details><summary>Why does the address look so strange?</summary><p>127.0.0.1 means “this PC”. The app looks like a website but runs only on your computer, so the address won’t work on your phone or for friends.</p></details>
+<details><summary>How do I start it again tomorrow?</summary><p>Double-click start-nocturne in the same folder. Your work is still there.</p></details>
+<details><summary>It is very slow</summary><p>The AI uses your graphics card, and so do games. Close Roblox Player, then try again. Without a strong graphics card, it stays slow.</p></details>
+<details><summary>It says a model is missing</summary><p>Make sure Ollama is running, then check that a model is chosen in Settings, AI.</p></details>
+<details><summary>The result is bad. Did I do something wrong?</summary><p>Probably not. Free models make mistakes. Choose Request improvements and say exactly what is wrong, or ask for something smaller.</p></details>
+<details><summary>Does it put my game online?</summary><p>No. NOCTURNE can’t publish. You do that yourself in Roblox Studio when you are ready.</p></details>
+<details><summary>How do I remove it?</summary><p>Close the black window and delete the NOCTURNE folder. Your data is in a separate folder: press Windows + R, enter %LOCALAPPDATA%, and delete the NOCTURNE folder there too. This erases everything you saved in the app.</p></details>
+</div></div></section>
+
+<section class="band end" id="limits"><div class="in">
+<h2>Know this before you download</h2>
+<dl>
+<dt>Systems</dt><dd>Tested on Windows 11. macOS and Linux files are included but untested, and video features work on Windows only.</dd>
+<dt>Free models</dt><dd>They are good at chat and planning. Longer scripts and custom 3D models often come out rough and need several rounds.</dd>
+<dt>Speed</dt><dd>The models slow down a lot while a game is running. Close Roblox Player for longer jobs.</dd>
+<dt>Your place</dt><dd>The plugin has only been tested on a very small place, so try it on a copy of yours first.</dd>
+<dt>Check the file</dt><dd>Optional, for people who want to verify the download. SHA-256 of the .zip: <code class="sum">d62d427b079c90367e27d322d63b4c514dbe2117e9623a209eeaf6d3973ef09c</code></dd>
+</dl>
+<a class="get" style="margin-top:36px" href="NOCTURNE-2.2.0.zip" download>Download NOCTURNE 2.2.0</a>
+</div></section>
+</main>
+<footer><div class="in">NOCTURNE is an independent project. It is not made or endorsed by Roblox, Blender, Anthropic or Ollama.</div></footer>
+</body>
+</html>
